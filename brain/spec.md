@@ -1,0 +1,105 @@
+# Spec
+
+How the agent works. See [intent.md](intent.md) for what and why.
+
+## Video Format
+
+- Duration: 10–15 seconds.
+- Resolution: 1080×1920.
+- Aspect ratio: 9:16 (vertical).
+- Codec / container: MP4, H.264 (High profile), yuv420p pixel format, `faststart` enabled so it starts playing before fully downloaded. Video bitrate around 8–12 Mbps, constant frame rate.
+- Frame rate: 30 fps.
+- Audio: AAC-LC, 48 kHz, stereo, 192 kbps. Loudness normalised to around -14 LUFS so it isn't quieter or louder than other videos in the feed.
+- Safe zone: keep text and the key action out of the top ~250 px and bottom ~400 px, and away from the right edge, where YouTube Shorts and X overlay buttons and captions.
+
+## Video Content
+
+Theme: **physics simulations**. Every day the agent invents a new video concept within this theme and generates it. Concepts are not limited to any one setup (balls, circles, etc.). Any physics idea that makes a satisfying, watchable simulation is in scope.
+
+> **Superseded 2026-12-11:** the paragraph above is replaced by a template-based approach, as decided in [design.md](design.md). The agent now keeps a list of templates (e.g. bouncing balls physics simulation, blocks game). Each day it chooses one template and generates a unique video within that template. The old text is kept for reference.
+>
+> The daily run follows the pipeline in [design.md](design.md#pipeline): wake up, choose a template, generate a video, validate uniqueness, send for approval, wait for approval, upload. Generation method: AI generated. The other open items (tools, variety, branding, hosting the video link, approve/reject/timeout handling, where it runs, time zone, failure alerts) stay TBD in design.md.
+
+### Daily Concept
+
+Each day, before generating anything, the agent writes a short concept brief:
+
+- Physics idea: the concept or phenomenon being simulated (e.g. gravity, collisions, pendulums, springs, fluids, chain reactions).
+- Scene: what is on screen and what happens.
+- Hook: what makes the viewer keep watching (a question, a build-up, a near-miss).
+- Payoff: what happens at the end that rewards watching to the end.
+- Sounds: which events trigger which sounds.
+- Text overlay: what it says.
+- Title, caption and hashtags.
+
+The brief is included in the approval email alongside the video.
+
+### Uniqueness
+
+> **Updated 2026-12-11:** uniqueness is now generated and checked among videos of the chosen template (see [design.md](design.md#uniqueness)). How to generate it is still to be brainstormed as a separate thread.
+
+- Every concept must be different from all previous videos, not just a re-colour of an earlier one.
+- The agent keeps a history of past concepts (brief + key parameters) and checks each new concept against it.
+- How "different enough" is judged:
+
+### Rules Every Video Follows
+
+These apply to all concepts, whatever the physics idea.
+
+**Camera**
+- Close-up on the action.
+- Static camera, no movement.
+- One continuous shot, no cuts.
+
+**Look**
+- Soft, dark lighting.
+- Plain background.
+- Stylized, no humans or hands.
+- Colour palette: Black / Blue / Purple etc
+
+**Pacing**
+- Starts slow, pace increases slightly over the video.
+- No loop: the end does not flow back into the start.
+
+**Audio**
+- Sound effects tied to on-screen events (hits, drops, escapes), e.g. soft dab, piano notes, drop, clunk.
+- Soft background music.
+- Soft mix, not exaggerated.
+
+**Text Overlay**
+- Short text on screen.
+- Position on screen: Depends on videos. Text should not block the video.
+- When it appears: Again, it has to be judged based on the video.
+
+### Example Concept
+
+One example of a concept the agent could produce. It is a reference, not a template to repeat.
+
+> **Superseded 2026-12-11 (in part):** under the template approach in [design.md](design.md), bouncing balls is one of the templates. The line above is kept for reference.
+
+- Physics idea: bouncing collisions inside a boundary.
+- Scene: a circle with a small opening in its wall. Balls drop in from above and bounce off the inner walls of the circle, trying to escape through the opening.
+- Ball drops: one new ball every 4 seconds.
+- Escape window: each ball has 4 seconds to escape through the opening.
+- Hook: the viewer waits to see whether the ball escapes.
+- Pace: slow, slightly increasing.
+- Sounds: soft dab, piano, drop and clunk on collisions.
+
+
+## Post Text
+
+- Caption: catchy and related to the video.
+- Hashtags: related to the video.
+- Who writes them, and are they part of approval: AI writes, yes they are part of approval.
+
+## Approval Flow
+
+- Approval email address: agarwal.swati339@gmail.com
+
+
+## Upload TBD
+
+- Platforms and accounts: Youtube and X. Accounts - to be decided
+- Format per platform (e.g. YouTube Shorts):  shorts, reels.
+- API access and setup: to be given.
+
