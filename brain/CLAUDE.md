@@ -20,5 +20,7 @@ Read both before you change anything. If a rule is about a specific feature, it 
 
 - Docs hold facts and decisions only. Never add notes about what you did or changed (for example "reorganized into sections", "wording unchanged", "edited on..."). That belongs in your reply to me or in the commit message, not in the files. (2026-12-14)
 - Put each fact in the one file where it belongs: the what and why in `brain/intent.md`, the how in `brain/spec.md`.
+- Shared interfaces and base modules (for example `templates/base.py`) hold only what every implementation shares. Names, classes and fields specific to one implementation (for example `BallState`, `arena_angle`) live in that implementation's own module, not in the shared one. (2026-12-18)
+  > **Superseded 2026-12-18 (in part):** the shared template module is `templates/template_interface.py`, not `templates/base.py`. The rule itself is unchanged.
 - Never commit secrets (API keys, OAuth tokens, email credentials).
 - Commit only when I ask.

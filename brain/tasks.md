@@ -9,7 +9,7 @@ Status values: Not started, In progress, Done, Blocked (needs a decision from th
 | 1 | Project scaffold | Create the Python package `asmr_agent/` with the module folders from design.md (scheduler, templates, concept, video_generation, validate, approval, upload, store) and dependency list. | Not started |
 | 2 | Secrets handling | Load API keys and OAuth tokens from macOS Keychain or an untracked `.env`. Add `.gitignore` entries. Never commit secrets. | Not started |
 | 3 | Store: SQLite and state machine | Database for videos, briefs, params, seeds, fingerprints, metrics. Per-video states: generating, validated, awaiting_approval, approved, edit_requested, rejected, expired, uploading, uploaded, failed_upload, failed_generate. Per-day folder `runs/<date>/`. | Done (2026-12-18) |
-| 4 | Template: bouncing balls | `sample_params(rng, history)` and the pymunk simulation returning frames and audio events. Seed saved per video. | Not started |
+| 4 | Template: bouncing balls | `sample_params(rng, history)` and the pymunk simulation returning frames and audio events. Seed saved per video. | Done (2026-12-18) |
 | 5 | Frame renderer | Draw frames at 1080×1920 with safe zones, dark palette, no flashing. | Not started |
 | 6 | Sound synthesis | Synthesize clink, bell and piano sounds in code (licence-safe). | Not started |
 | 7 | Encode | ffmpeg encode to the format in [spec.md](spec.md#video-format). | Not started |

@@ -86,6 +86,24 @@ One example of a concept the agent could produce. It is a reference, not a templ
 - Sounds: soft dab, piano, drop and clunk on collisions.
 
 
+### Template: Bouncing Balls (decided 2026-12-18)
+
+- Scene: balls drop into an arena with one gap in its wall and try to escape through it. A ball that has not escaped within its escape window fades out.
+- The simulation returns per-frame object state (positions, colours, arena angle) and sound events (drop, wall hit, ball-on-ball hit, escape). It does not draw pixels; the frame renderer does.
+- `sample_params` draws several candidate parameter sets and keeps the one least like past videos of this template. It has no pass/fail threshold; that is the uniqueness check's job.
+- The arena sits inside the safe zone (see [Video Format](#video-format)).
+- Parameter ranges:
+  - Duration: 10–15 s.
+  - Arena shape: circle, rounded square or hexagon; rotation 0–0.6 rad/s, either direction.
+  - Gap size: 8–20% of the wall.
+  - Ball spawn: interval starts at 2.5–4 s and shrinks each time (×0.85–0.95) so the pace increases.
+  - Escape window: 3–5 s.
+  - Gravity: 600–1400 px/s².
+  - Bounciness: 0.85–0.98.
+  - Ball radius: 25–50 px.
+  - Colours: one dark blue/purple palette per video.
+  - Sound notes: one musical scale per video.
+
 ## Post Text
 
 - Caption: catchy and related to the video.
