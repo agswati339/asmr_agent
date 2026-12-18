@@ -6,15 +6,15 @@ Status values: Not started, In progress, Done, Blocked (needs a decision from th
 
 | # | Task | Description | Status |
 |---|------|-------------|--------|
-| 1 | Project scaffold | Create the Python package `asmr_agent/` with the module folders from design.md (scheduler, templates, concept, video_generation, validate, approval, upload, store) and dependency list. | Not started |
-| 2 | Secrets handling | Load API keys and OAuth tokens from macOS Keychain or an untracked `.env`. Add `.gitignore` entries. Never commit secrets. | Not started |
+| 1 | Project scaffold | Create the Python package `asmr_agent/` with the module folders from design.md (scheduler, templates, concept, video_generation, validate, approval, upload, store) and dependency list. | Done (2026-12-18) |
+| 2 | Secrets handling | Load API keys and OAuth tokens from macOS Keychain or an untracked `.env`. Add `.gitignore` entries. Never commit secrets. | Done (2026-12-18) |
 | 3 | Store: SQLite and state machine | Database for videos, briefs, params, seeds, fingerprints, metrics. Per-video states: generating, validated, awaiting_approval, approved, edit_requested, rejected, expired, uploading, uploaded, failed_upload, failed_generate. Per-day folder `runs/<date>/`. | Done (2026-12-18) |
 | 4 | Template: bouncing balls | `sample_params(rng, history)` and the pymunk simulation returning frames and audio events. Seed saved per video. | Done (2026-12-18) |
-| 5 | Frame renderer | Draw frames at 1080×1920 with safe zones, dark palette, no flashing. | Not started |
+| 5 | Frame renderer | Draw frames at 1080×1920 with safe zones, dark palette, no flashing. | Done (2026-12-18) |
 | 6 | Sound synthesis | Synthesize clink, bell and piano sounds in code (licence-safe). | Not started |
 | 7 | Encode | ffmpeg encode to the format in [spec.md](spec.md#video-format). | Not started |
 | 8 | Validate: format check | ffprobe check of duration (10–15 s), resolution, fps and codecs. | Not started |
-| 9 | Validate: photosensitivity check | Frame-to-frame brightness change must stay below a threshold. Threshold value not set in design.md. | Blocked (threshold needed) |
+| 9 | Validate: photosensitivity check | Frame-to-frame brightness change must stay below a threshold. Threshold value not set in design.md. Threshold decided 2026-12-18, see [spec.md](spec.md#photosensitivity-check-decided-2026-12-18). | Not started |
 | 10 | Concept writer | Call the Claude API once per day and return the daily brief as structured JSON that fills the chosen template's settings. Save the brief in the database. | Not started |
 | 11 | Uniqueness: record keeping | Save template, parameter set, seed, brief text and a perceptual-hash fingerprint (about 10 evenly spaced frames) for every video. | Not started |
 | 12 | Uniqueness: checks | Parameter distance, brief similarity and visual fingerprint checks against past videos of the same template. Up to 2 retries, then `failed_generate`. | Blocked (thresholds, which parameters count, embeddings vs LLM check are open) |
@@ -32,3 +32,4 @@ Status values: Not started, In progress, Done, Blocked (needs a decision from th
 | 24 | Template: blocks game | Second template with `sample_params` and simulation. Design.md gives no details of the game. | Blocked (game rules not defined) |
 | 25 | Branding / watermark | Decide and implement. | Blocked (not decided in design.md) |
 | 26 | Reliability review | Decide whether the laptop is reliably on at 08:00, or move to cloud. | Blocked (open question) |
+| 27 | Video retention | Delete a video's MP4 30 days after it is uploaded, rejected or expired; keep its database row and fingerprint. See [spec.md](spec.md#video-retention-decided-2026-12-18). Added 2026-12-18. | Not started |

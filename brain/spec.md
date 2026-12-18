@@ -104,6 +104,30 @@ One example of a concept the agent could produce. It is a reference, not a templ
   - Colours: one dark blue/purple palette per video.
   - Sound notes: one musical scale per video.
 
+### Frame Renderer (decided 2026-12-18)
+
+- Each template has its own renderer, because each template's simulation describes its frames in its own way. One shared entry point picks the renderer by template name.
+- Frames are produced one at a time as RGB images, so the encoder can stream them and the whole video is never held in memory.
+- Frames are drawn at 2× size and shrunk, for smooth edges.
+- No flashing by design: the background is built once and is identical on every frame; only small objects move or fade. A measured photosensitivity check is still needed (validate step).
+- Bouncing balls look: dark palette background, lighter around the arena and darker at the screen edges; the arena wall in the palette's wall colour; each ball a solid disc with a faint soft glow, faded by its opacity.
+- Text overlay is not drawn yet. It waits on the daily brief (which supplies the text) and a CC0 or OFL font recorded in the rights ledger.
+
+### Photosensitivity Check (decided 2026-12-18)
+
+Based on ITU-R BT.1702, Ofcom and WCAG "three flashes" guidance.
+
+- Brightness is measured as relative luminance, 0 (black) to 1 (white).
+- A change: between two consecutive frames, at least 25% of the screen area gets brighter, or at least 25% gets darker, by 0.1 or more, where the darker of the two states is below 0.8.
+- A flash: a pair of opposite changes (brighter then darker, or darker then brighter).
+- A video fails if any 1-second window (30 frames) holds more than 3 flashes.
+- A separate red-flash rule is not checked yet; current palettes have no saturated red.
+
+## Video Retention (decided 2026-12-18)
+
+- A video's MP4 file is deleted 30 days after the video is uploaded, rejected or expired.
+- Its database row, settings, brief and frame fingerprint are kept, so the uniqueness check still works.
+
 ## Post Text
 
 - Caption: catchy and related to the video.
