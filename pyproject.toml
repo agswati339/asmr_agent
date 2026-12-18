@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "asmr_agent"
+version = "0.1.0"
+description = "Daily ASMR short-video agent: generate, approve by email, upload."
+requires-python = ">=3.11"
+dependencies = [
+    "pymunk>=6.6",        # physics simulation
+    "numpy>=1.26",        # frames and audio buffers
+    "Pillow>=10.0",       # frame drawing
+    "imagehash>=4.3",     # perceptual-hash fingerprints
+    "anthropic>=0.40",    # concept writer (Claude API)
+    "python-dotenv>=1.0", # untracked .env secrets
+    "keyring>=24.0",      # macOS Keychain secrets
+    "google-api-python-client>=2.100",  # YouTube Data API
+    "google-auth-oauthlib>=1.1",
+    "tweepy>=4.14",       # X API v2
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+asmr-agent = "asmr_agent.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["asmr_agent*"]

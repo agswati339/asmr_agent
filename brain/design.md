@@ -113,6 +113,7 @@ Two scheduled jobs share a SQLite state database and a per-day folder `runs/<dat
 
 - Edit requested: regenerate using the edit notes and send a new approval email. Maximum attempts: 2 (decided 2026-12-14).
 - Expired: 24 hours after the email with no response. Not uploaded.
+- Upload retry (decided 2026-12-18): `failed_upload → uploading` is allowed, so a failed upload can be retried; the retry goes only to the platform that failed (see [Store](#store-decided-2026-12-18)).
 
 ### Uniqueness check
 
@@ -133,10 +134,22 @@ Still open: threshold values, which parameters count, embeddings vs LLM check.
 - Video link: private link to the file. Start with local hosting: the video is served from the laptop (decided 2026-12-14). Cloud options (unlisted YouTube upload, cloud storage signed URL) can come later.
 - Reachability limit (2026-12-14): a link to the laptop opens only from a device on the same network, and only while the laptop is on. To open it from elsewhere (e.g. a phone away from home), a tunnel or cloud hosting is needed.
 - Approve / Edit / Reject links carry a signed single-use token.
+- Edit notes (decided 2026-12-18): the Edit link opens a small form served by the local server, where the owner types the notes.
+
+### Store (decided 2026-12-18)
+
+- An edit request creates a new video row linked to the previous one; the previous row stays `edit_requested`.
+- Each render attempt (one seed) is a row in a separate generation-attempts table, not a video row.
+- Two-platform upload: a video is `failed_upload` until both YouTube and X succeed. A retry re-uploads only to the platform that failed.
+- Database location: a single SQLite file at `data/agent.db` in the project folder, shared by all runs, not tracked by git.
+  > **Superseded 2026-12-18:** the file is named `data/asmr_agent.db`. Location and other rules above are unchanged.
+- The `runs/` folder (per-day videos) is not tracked by git (decided 2026-12-18).
 
 ### Metrics
 
 Counters in the database: generated, approved, edit requested, uploaded, failed upload, failed generate, plus rejected and expired. A `report` command prints the totals (see [intent.md](intent.md#success-criteria)).
+
+> **Superseded 2026-12-18:** no separate counter table. Every state change is logged as a row in a state-events table, and `report` counts the metrics from that log. The metric list above is unchanged.
 
 ### Rights ledger
 
