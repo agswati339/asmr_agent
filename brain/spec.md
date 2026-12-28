@@ -8,6 +8,7 @@ How the agent works. See [intent.md](intent.md) for what and why.
 - Resolution: 1080×1920.
 - Aspect ratio: 9:16 (vertical).
 - Codec / container: MP4, H.264 (High profile), yuv420p pixel format, `faststart` enabled so it starts playing before fully downloaded. Video bitrate around 8–12 Mbps, constant frame rate.
+  > **Superseded 2026-12-28 (in part):** video bitrate is up to about 12 Mbps, not a fixed 8–12 Mbps. The encoder aims at 10 Mbps, but simple scenes come out lower (about 5 Mbps measured on bouncing balls, already close to lossless). Padding to reach 8 Mbps would add no quality. See [Encoding](#encoding-decided-2026-12-28). The other format rules are unchanged.
 - Frame rate: 30 fps.
 - Audio: AAC-LC, 48 kHz, stereo, 192 kbps. Loudness normalised to around -14 LUFS so it isn't quieter or louder than other videos in the feed.
 - Safe zone: keep text and the key action out of the top ~250 px and bottom ~400 px, and away from the right edge, where YouTube Shorts and X overlay buttons and captions.
@@ -126,6 +127,16 @@ One example of a concept the agent could produce. It is a reference, not a templ
   - Volume follows the event's loudness; stereo position follows the ball's position across the screen.
 - The mix keeps peaks at about -3 dBFS. Normalising to about -14 LUFS (see [Video Format](#video-format)) is done at encode time with ffmpeg's `loudnorm`, not in the sound step.
 - Background music (see [Audio](#rules-every-video-follows)) is not part of sound synthesis yet; it is tracked as a separate task.
+
+### Encoding (decided 2026-12-28)
+
+- Encoder: ffmpeg with `libx264` (not the Mac hardware encoder), so output is the same across machines. ffmpeg is a system tool installed with Homebrew, not a Python package.
+- Frames are piped into ffmpeg one at a time; the whole video is never held in memory.
+- Video bitrate: target 10 Mbps, cap 12 Mbps. Simple scenes come out lower; no filler padding.
+- Colour: converted from RGB with the BT.709 (HD) formula and labelled BT.709, limited range, so players show the intended blues and purples.
+- Keyframe every 2 seconds.
+- Loudness: ffmpeg first measures the synthesized track, then one fixed volume change brings it to -14 LUFS, lowered if needed so the true peak stays at or below -1 dBTP. ffmpeg's live loudness adjustment is not used, because it makes sparse tracks pump.
+- The file is written under a temporary name and renamed only when ffmpeg succeeds, so a failed encode never leaves a file that looks finished.
 
 ### Photosensitivity Check (decided 2026-12-18)
 
