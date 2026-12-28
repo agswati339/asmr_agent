@@ -11,7 +11,7 @@ Status values: Not started, In progress, Done, Blocked (needs a decision from th
 | 3 | Store: SQLite and state machine | Database for videos, briefs, params, seeds, fingerprints, metrics. Per-video states: generating, validated, awaiting_approval, approved, edit_requested, rejected, expired, uploading, uploaded, failed_upload, failed_generate. Per-day folder `runs/<date>/`. | Done (2026-12-18) |
 | 4 | Template: bouncing balls | `sample_params(rng, history)` and the pymunk simulation returning frames and audio events. Seed saved per video. | Done (2026-12-18) |
 | 5 | Frame renderer | Draw frames at 1080×1920 with safe zones, dark palette, no flashing. | Done (2026-12-18) |
-| 6 | Sound synthesis | Synthesize clink, bell and piano sounds in code (licence-safe). | Not started |
+| 6 | Sound synthesis | Synthesize clink, bell and piano sounds in code (licence-safe). See [spec.md](spec.md#sound-synthesis-decided-2026-12-28). | Done (2026-12-28) |
 | 7 | Encode | ffmpeg encode to the format in [spec.md](spec.md#video-format). | Not started |
 | 8 | Validate: format check | ffprobe check of duration (10–15 s), resolution, fps and codecs. | Not started |
 | 9 | Validate: photosensitivity check | Frame-to-frame brightness change must stay below a threshold. Threshold value not set in design.md. Threshold decided 2026-12-18, see [spec.md](spec.md#photosensitivity-check-decided-2026-12-18). | Not started |
@@ -33,3 +33,4 @@ Status values: Not started, In progress, Done, Blocked (needs a decision from th
 | 25 | Branding / watermark | Decide and implement. | Blocked (not decided in design.md) |
 | 26 | Reliability review | Decide whether the laptop is reliably on at 08:00, or move to cloud. | Blocked (open question) |
 | 27 | Video retention | Delete a video's MP4 30 days after it is uploaded, rejected or expired; keep its database row and fingerprint. See [spec.md](spec.md#video-retention-decided-2026-12-18). Added 2026-12-18. | Not started |
+| 28 | Background music | Soft background music under the sound effects (spec.md, Rules Every Video Follows: Audio). Must be generated or licence-safe. Added 2026-12-28. | Blocked (style of the music not decided) |

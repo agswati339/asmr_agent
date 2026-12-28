@@ -113,6 +113,20 @@ One example of a concept the agent could produce. It is a reference, not a templ
 - Bouncing balls look: dark palette background, lighter around the arena and darker at the screen edges; the arena wall in the palette's wall colour; each ball a solid disc with a faint soft glow, faded by its opacity.
 - Text overlay is not drawn yet. It waits on the daily brief (which supplies the text) and a CC0 or OFL font recorded in the rights ledger.
 
+### Sound Synthesis (decided 2026-12-28)
+
+- All sounds are synthesized in code from sine waves (piano, bell, clink). No recorded samples, so nothing to license; recorded as "generated" in the rights ledger.
+- Same pattern as the frame renderer: each template has its own module that decides which note each sound event plays; one shared entry point picks it by template name and mixes the notes.
+- Output: one stereo track, 48 kHz, exactly as long as the video.
+- Bouncing balls sounds:
+  - Drop: soft piano note on the scale's root, one octave down.
+  - Wall hit: piano note; each ball keeps its own note of the scale.
+  - Ball-on-ball hit: clink on that ball's note, one octave up.
+  - Escape: bell on the scale's highest note (the payoff sound).
+  - Volume follows the event's loudness; stereo position follows the ball's position across the screen.
+- The mix keeps peaks at about -3 dBFS. Normalising to about -14 LUFS (see [Video Format](#video-format)) is done at encode time with ffmpeg's `loudnorm`, not in the sound step.
+- Background music (see [Audio](#rules-every-video-follows)) is not part of sound synthesis yet; it is tracked as a separate task.
+
 ### Photosensitivity Check (decided 2026-12-18)
 
 Based on ITU-R BT.1702, Ofcom and WCAG "three flashes" guidance.
