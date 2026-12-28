@@ -14,7 +14,7 @@ Status values: Not started, In progress, Done, Blocked (needs a decision from th
 | 6 | Sound synthesis | Synthesize clink, bell and piano sounds in code (licence-safe). See [spec.md](spec.md#sound-synthesis-decided-2026-12-28). | Done (2026-12-28) |
 | 7 | Encode | ffmpeg encode to the format in [spec.md](spec.md#video-format). See [spec.md](spec.md#encoding-decided-2026-12-28). | Done (2026-12-28) |
 | 8 | Validate: format check | ffprobe check of duration (10–15 s), resolution, fps and codecs. See [spec.md](spec.md#format-check-decided-2026-12-28). | Done (2026-12-28) |
-| 9 | Validate: photosensitivity check | Frame-to-frame brightness change must stay below a threshold. Threshold value not set in design.md. Threshold decided 2026-12-18, see [spec.md](spec.md#photosensitivity-check-decided-2026-12-18). | Not started |
+| 9 | Validate: photosensitivity check | Frame-to-frame brightness change must stay below a threshold. Threshold value not set in design.md. Threshold decided 2026-12-18, see [spec.md](spec.md#photosensitivity-check-decided-2026-12-18). | Done (2026-12-28) |
 | 10 | Concept writer | Call the Claude API once per day and return the daily brief as structured JSON that fills the chosen template's settings. Save the brief in the database. | Not started |
 | 11 | Uniqueness: record keeping | Save template, parameter set, seed, brief text and a perceptual-hash fingerprint (about 10 evenly spaced frames) for every video. | Not started |
 | 12 | Uniqueness: checks | Parameter distance, brief similarity and visual fingerprint checks against past videos of the same template. Up to 2 retries, then `failed_generate`. | Blocked (thresholds, which parameters count, embeddings vs LLM check are open) |

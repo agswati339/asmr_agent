@@ -157,9 +157,14 @@ Based on ITU-R BT.1702, Ofcom and WCAG "three flashes" guidance.
 
 - Brightness is measured as relative luminance, 0 (black) to 1 (white).
 - A change: between two consecutive frames, at least 25% of the screen area gets brighter, or at least 25% gets darker, by 0.1 or more, where the darker of the two states is below 0.8.
+  > **Superseded 2026-12-28 (in part):** each frame is compared with each of the 5 frames before it, not only the one just before, so a flash spread over several frames (each step below 0.1) is still caught. A run of changes in the same direction counts as one change. The 25% / 0.1 / below-0.8 rule is unchanged.
 - A flash: a pair of opposite changes (brighter then darker, or darker then brighter).
 - A video fails if any 1-second window (30 frames) holds more than 3 flashes.
+  > **Superseded 2026-12-28:** read cautiously, a video fails if any 1-second window holds 7 or more changes (more than 3 complete flashes would need 8).
 - A separate red-flash rule is not checked yet; current palettes have no saturated red.
+- No palette may contain saturated red (red at 80% or more of R+G+B, the ITU-R BT.1702 definition); a test enforces this while the red-flash rule is not checked. (2026-12-28)
+- Measured on the encoded MP4, what viewers see: decoded by ffmpeg with the BT.709 formula and shrunk to 270×480 by averaging pixel blocks. The rule is about large areas, so the shrinking barely changes it. (2026-12-28)
+- A missing file or a missing ffmpeg is a setup error, not a failed check. (2026-12-28)
 
 ## Video Retention (decided 2026-12-18)
 
