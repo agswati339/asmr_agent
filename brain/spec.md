@@ -138,6 +138,19 @@ One example of a concept the agent could produce. It is a reference, not a templ
 - Loudness: ffmpeg first measures the synthesized track, then one fixed volume change brings it to -14 LUFS, lowered if needed so the true peak stays at or below -1 dBTP. ffmpeg's live loudness adjustment is not used, because it makes sparse tracks pump.
 - The file is written under a temporary name and renamed only when ffmpeg succeeds, so a failed encode never leaves a file that looks finished.
 
+### Format Check (decided 2026-12-28)
+
+Part of the validate step. Reads the finished MP4 with ffprobe (and ffmpeg for loudness) and checks every rule from [Video Format](#video-format) and [Encoding](#encoding-decided-2026-12-28) that can be read from the file.
+
+- Video: exactly one stream; H.264 High; yuv420p; 1080×1920; 30 fps, constant; labelled BT.709, limited range.
+- Duration: the video stream (frame count ÷ frame rate) is 10.0–15.0 s. The audio may differ from the video by at most 0.1 s (AAC adds a few milliseconds of padding).
+- Video bitrate: at most 12.6 Mbps (the 12 Mbps cap + 5%).
+- Audio: exactly one stream; AAC-LC; 48 kHz; stereo; 192 kbps ±10%.
+- Loudness: -14 ±1 LUFS; true peak at most -0.5 dBTP.
+- Faststart: the index (`moov`) comes before the media data (`mdat`) in the file.
+- The expected values are written into the check itself, not read from the encoder's settings, so a wrong encoder setting cannot pass.
+- Every broken rule is reported, not only the first. A missing file or a missing ffprobe or ffmpeg is a setup error, not a failed check.
+
 ### Photosensitivity Check (decided 2026-12-18)
 
 Based on ITU-R BT.1702, Ofcom and WCAG "three flashes" guidance.
